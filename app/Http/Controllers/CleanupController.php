@@ -22,22 +22,68 @@ class CleanupController extends Controller
         $request->validate([
             'report_id' => 'required|exists:reports,id',
 
-            'before_photo' => 'required|image|mimes:jpg,jpeg,png|max:2048',
+            'before_photo' => 'required|string',
 
-            'after_photo' => 'required|image|mimes:jpg,jpeg,png|max:2048',
+            'after_photo' => 'required|string',
 
             'latitude' => 'required',
 
             'longitude' => 'required',
         ]);
 
-        $beforePhoto = $request
-            ->file('before_photo')
-            ->store('cleanups/before', 'public');
+        $beforeImage = $request->before_photo;
 
-        $afterPhoto = $request
-            ->file('after_photo')
-            ->store('cleanups/after', 'public');
+        $beforeImage = preg_replace(
+            '#^data:image/\w+;base64,#i',
+            '',
+            $beforeImage
+        );
+
+        $beforeImage = base64_decode($beforeImage);
+
+        $beforeFileName =
+            'before_' .
+            time() .
+            '.jpg';
+
+        file_put_contents(
+            storage_path(
+                'app/public/cleanups/before/' .
+                $beforeFileName
+            ),
+            $beforeImage
+        );
+
+        $beforePhoto =
+            'cleanups/before/' .
+            $beforeFileName;
+
+        $afterImage = $request->after_photo;
+
+        $afterImage = preg_replace(
+            '#^data:image/\w+;base64,#i',
+            '',
+            $afterImage
+        );
+
+        $afterImage = base64_decode($afterImage);
+
+        $afterFileName =
+            'after_' .
+            time() .
+            '.jpg';
+
+        file_put_contents(
+            storage_path(
+                'app/public/cleanups/after/' .
+                $afterFileName
+            ),
+            $afterImage
+        );
+
+        $afterPhoto =
+            'cleanups/after/' .
+            $afterFileName;
 
         Cleanup::create([
 

@@ -2,6 +2,10 @@
 <html>
 <head>
     <title>Laporan Titik Sampah</title>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
 </head>
 <body>
 
@@ -98,30 +102,68 @@
             id="longitude"
         >
 
+        <h3>Lokasi GPS</h3>
+
+        <div id="map"></div>
+
+        <style>
+        #map{
+            height:400px;
+            width:100%;
+            margin-top:10px;
+            margin-bottom:20px;
+            border:1px solid #ddd;
+        }
+        </style>
+
         <button type="submit">
             Kirim Laporan
         </button>
 
     </form>
 
-    <script>
-        navigator.geolocation.getCurrentPosition(
-            function(position) {
+        <script>
 
-                document.getElementById('latitude').value =
-                    position.coords.latitude;
-
-                document.getElementById('longitude').value =
-                    position.coords.longitude;
-
-                console.log(position.coords.latitude);
-                console.log(position.coords.longitude);
-            },
-            function(error) {
-                alert('GPS gagal diakses.');
-            }
+        const map = L.map('map').setView(
+            [-6.2, 106.8],
+            13
         );
-    </script>
+
+        L.tileLayer(
+            'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+            {
+                maxZoom: 19
+            }
+        ).addTo(map);
+
+        navigator.geolocation.getCurrentPosition(
+
+            function(position){
+
+                const lat = position.coords.latitude;
+                const lng = position.coords.longitude;
+
+                document.getElementById('latitude').value = lat;
+                document.getElementById('longitude').value = lng;
+
+                map.setView([lat, lng], 17);
+
+                L.marker([lat, lng])
+                    .addTo(map)
+                    .bindPopup('Lokasi Anda')
+                    .openPopup();
+
+            },
+
+            function(error){
+
+                alert('GPS gagal diakses.');
+
+            }
+
+        );
+
+        </script>
 
 </body>
 </html>
