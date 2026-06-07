@@ -15,14 +15,10 @@
 </head>
 <body class="bg-gray-50 text-gray-800 antialiased">
 
-    <div class="bg-amber-50 border-b border-amber-200 px-4 py-2 text-center text-sm text-amber-900">
-        Layout referensi sementara — struktur &amp; konten untuk tim desain UI
-    </div>
-
     <nav class="border-b border-gray-200 bg-white">
         <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3">
             <a href="{{ url('/') }}" class="text-lg font-semibold text-green-700">
-                Kebersihan
+                Judul / Logo
             </a>
 
             <div class="flex flex-wrap items-center gap-1 text-sm">

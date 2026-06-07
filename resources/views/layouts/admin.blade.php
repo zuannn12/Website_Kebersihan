@@ -15,10 +15,6 @@
 </head>
 <body class="bg-slate-100 text-slate-800 antialiased">
 
-    <div class="bg-slate-800 px-4 py-2 text-center text-sm text-slate-300">
-        Panel Admin — layout referensi terpisah dari halaman pengguna
-    </div>
-
     <div class="mx-auto flex min-h-screen max-w-6xl flex-col md:flex-row">
         {{-- Sidebar --}}
         <aside class="border-b border-slate-700 bg-slate-900 text-white md:w-56 md:border-b-0 md:border-r">
