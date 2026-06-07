@@ -14,6 +14,7 @@ class Cleanup extends Model
         'user_id',
         'before_photo',
         'after_photo',
+        'description',
         'latitude',
         'longitude',
         'status',

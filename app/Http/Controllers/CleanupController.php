@@ -26,6 +26,8 @@ class CleanupController extends Controller
 
             'after_photo' => 'required|string',
 
+            'description' => 'nullable|string|max:1000',
+
             'latitude' => 'required',
 
             'longitude' => 'required',
@@ -94,6 +96,8 @@ class CleanupController extends Controller
             'before_photo' => $beforePhoto,
 
             'after_photo' => $afterPhoto,
+
+            'description' => $request->description,
 
             'latitude' => $request->latitude,
 

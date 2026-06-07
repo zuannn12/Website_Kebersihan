@@ -138,6 +138,13 @@ class ReportController extends Controller
     public function publicIndex()
     {
         $reports = Report::with('user')
+            ->with(['cleanups' => function ($query) {
+                $query->where('status', 'pending')
+                    ->whereNotNull('description')
+                    ->where('description', '!=', '')
+                    ->with('user')
+                    ->latest();
+            }])
             ->where('status', 'approved')
             ->latest()
             ->get();
